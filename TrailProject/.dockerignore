@@ -1,0 +1,7 @@
+target
+.m2-repository
+.env
+.env.*
+.git
+.idea
+*.log

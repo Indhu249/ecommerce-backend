@@ -31,3 +31,11 @@ build/
 
 ### VS Code ###
 .vscode/
+
+.m2-repository/
+.env
+.env.*
+!.env.example
+data/
+*.log
+.env.local
