@@ -82,7 +82,7 @@ The API is available at `http://localhost:8080`. The database is accessible only
 
 For a hosted deployment, build the Dockerfile on your chosen container host and provision a PostgreSQL database. Set `DATABASE_URL` to a PostgreSQL JDBC URL, `DATABASE_USERNAME` and `DATABASE_PASSWORD` to the database credentials, and `PORT` to the host's assigned port. Use the host's secret manager for credentials. Configure HTTPS at the host or reverse proxy. The Compose file binds the API to localhost for local use.
 
-Local development allows unauthenticated requests by default. Set API_AUTH_ENABLED=true, API_USERNAME and API_PASSWORD to require HTTP Basic authentication for product operations. Use HTTPS when hosting. The Render Blueprint enables authentication and generates a password. The default `DDL_AUTO=update` is suitable for development and initial setup. For production, introduce reviewed database migrations and set `DDL_AUTO=validate` after applying them. Back up existing data before schema changes.
+All API endpoints and Swagger are public. HTTP Basic authentication, form login and CSRF protection are disabled for this stateless demo. Anyone can create, update or delete products. Use a separate protected environment for real data. The default `DDL_AUTO=update` is suitable for development and initial setup. For production, introduce reviewed database migrations and set `DDL_AUTO=validate` after applying them. Back up existing data before schema changes.
 
 ## Deploy on Render
 
@@ -91,10 +91,9 @@ The included `render.yaml` defines a Docker web service and PostgreSQL database.
 1. Push the repository with `render.yaml` at the repository root and the application files in `TrailProject/`. Exclude `.env`, `data/`, `target/` and `.m2-repository/`.
 2. In the Render dashboard, choose **New Blueprint**, connect the repository and review the resources before applying.
 3. After the deploy succeeds, open the web service's HTTPS URL and append `/swagger-ui/index.html`.
-4. In the service's **Environment** settings, find `API_USERNAME` and the generated `API_PASSWORD`. In Swagger, click **Authorize**, enter those credentials under `basicAuth`, and authorize.
-5. Test a product with POST and GET. The hosted API requires these credentials for product operations. Keep the password private.
+4. Open Swagger and use Try it out to execute requests without credentials.
 
-The Blueprint has not been deployed from this workspace. For a long-lived deployment, choose a persistent database plan, add reviewed migrations and backups, and replace shared demo credentials with appropriate user authentication and authorization.
+For a long-lived deployment, choose a persistent database plan, add reviewed migrations and backups, and enable appropriate authentication and authorization before storing real data.
 ## API reference
 
 | Method | Path | Response |

@@ -4,13 +4,13 @@ import com.example.TrailProject.Entity.Product;
 import com.example.TrailProject.Service.ProductService;
 import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import java.net.URI;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@SecurityRequirement(name = "basicAuth")
 @Tag(name = "Products", description = "Product catalog and inventory operations")
 public class ProductController {
     private final ProductService service;
@@ -19,75 +19,10 @@ public class ProductController {
         this.service = service;
     }
 
-    // Homepage with Swagger documentation link
-    @GetMapping(value = "/", produces = "text/html")
-    public String home() {
-        return """
-                <!DOCTYPE html>
-                <html>
-                <head>
-                    <title>Product Catalog API</title>
-                    <style>
-                        body {
-                            font-family: Arial, sans-serif;
-                            background-color: #f4f6f9;
-                            text-align: center;
-                            padding: 80px 20px;
-                        }
-
-                        .container {
-                            background: white;
-                            padding: 40px;
-                            border-radius: 12px;
-                            max-width: 600px;
-                            margin: auto;
-                            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-                        }
-
-                        h1 {
-                            color: #263238;
-                        }
-
-                        p {
-                            color: #607d8b;
-                            font-size: 16px;
-                        }
-
-                        .swagger-btn {
-                            display: inline-block;
-                            margin-top: 25px;
-                            padding: 14px 25px;
-                            background-color: #49a078;
-                            color: white;
-                            text-decoration: none;
-                            border-radius: 6px;
-                            font-weight: bold;
-                        }
-
-                        .swagger-btn:hover {
-                            background-color: #367c5a;
-                        }
-                    </style>
-                </head>
-
-                <body>
-                    <div class="container">
-                        <h1>Welcome to Product Catalog API</h1>
-
-                        <p>Spring Boot E-commerce Backend</p>
-
-                        <p>
-                            Your application is running successfully!
-                        </p>
-
-                        <a class="swagger-btn"
-                           href="/swagger-ui/index.html">
-                            Explore API Documentation
-                        </a>
-                    </div>
-                </body>
-                </html>
-                """;
+    @GetMapping("/")
+    public ResponseEntity<Void> home() {
+        return ResponseEntity.status(HttpStatus.FOUND)
+            .location(URI.create("/swagger-ui/index.html")).build();
     }
 
     // Welcome endpoint

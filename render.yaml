@@ -18,12 +18,6 @@ services:
         fromDatabase:
           name: product-catalog-db
           property: password
-      - key: API_AUTH_ENABLED
-        value: "true"
-      - key: API_USERNAME
-        value: demo
-      - key: API_PASSWORD
-        generateValue: true
       - key: DDL_AUTO
         value: update
 databases:
