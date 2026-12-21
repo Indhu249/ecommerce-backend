@@ -29,7 +29,7 @@ public class ProductController {
     @GetMapping("/fetch")
     public String welcome() { return "Hello from Springboot application"; }
 
-    @PostMapping({"/api/products", "/addproduct"})
+    @PostMapping("/addproduct")
     @ResponseStatus(HttpStatus.CREATED)
     public Product add(@Valid @RequestBody ProductRequest request) {
         return service.addProduct(request);
