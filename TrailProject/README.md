@@ -4,6 +4,8 @@ A RESTful Product Catalog API built using **Java 17 and Spring Boot 3.5.7**. The
 
 It also provides interactive API documentation through Swagger UI, Docker support, and deployment configuration for Render.
 
+**Project Scope:** This application provides CRUD-based product and quantity management. It does not currently implement user registration, login, JWT authentication, role-based access control, order processing, stock movement history, or low-stock alerts.
+
 ## Live Application
 
 | Resource | URL |
@@ -74,7 +76,7 @@ The application uses:
 | Spring Web | REST API development |
 | Spring Data JPA | Database operations |
 | Hibernate | ORM |
-| Spring Security | Security configuration |
+| Spring Security | Permit-all HTTP security configuration; no login or role-based authorization |
 | PostgreSQL | Production database configuration |
 | H2 Database | Demo and testing database |
 | Jakarta Validation | Request validation |
@@ -93,11 +95,17 @@ TrailProject/
 │   ├── main/
 │   │   ├── java/
 │   │   │   └── com/example/TrailProject/
+│   │   │       ├── Config/
+│   │   │       │   └── ApiSecurityConfig.java
 │   │   │       ├── Controller/
+│   │   │       │   ├── ProductController.java
+│   │   │       │   └── ProductRequest.java
 │   │   │       ├── Entity/
-│   │   │       ├── Service/
+│   │   │       │   └── Product.java
 │   │   │       ├── Repository/
-│   │   │       └── ...
+│   │   │       │   └── ProductRepository.java
+│   │   │       └── Service/
+│   │   │           └── ProductService.java
 │   │   │
 │   │   └── resources/
 │   │       ├── application.properties
@@ -275,7 +283,6 @@ The application uses Jakarta Bean Validation to validate incoming product reques
 | 204 | Product deleted successfully |
 | 400 | Invalid request or validation failure |
 | 404 | Requested product not found |
-| 500 | Internal server error |
 
 The service layer handles missing products using HTTP 404 responses.
 
@@ -345,7 +352,7 @@ The demo configuration uses an in-memory H2 database.
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/Indhu249/ecommerce-backend.git
+git clone https://github.com/Indhu249/Product-Catalog-and-Inventory-Management.git
 ```
 
 ### Step 2: Navigate to the application directory
@@ -532,6 +539,9 @@ Potential enhancements for the project include:
 - Role-based access control.
 - Pagination and sorting.
 - Product search and filtering.
+- Inventory stock movement history.
+- Low-stock alerts.
+- Inventory reports.
 - DTO-based response models.
 - Improved centralized exception handling.
 - API rate limiting.
@@ -551,4 +561,4 @@ Technologies: Java, Spring Boot, Spring Data JPA, Hibernate, PostgreSQL, REST AP
 
 GitHub Repository:
 
-https://github.com/Indhu249/ecommerce-backend
+https://github.com/Indhu249/Product-Catalog-and-Inventory-Management
